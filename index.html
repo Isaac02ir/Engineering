@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Isaac Hernandez</title>
+<meta name="description" content="Isaac Hernandez, UC Berkeley mechanical engineering student and Berkeley Formula Racing suspension engineer. Strain gauge load validation, active aero, intake CFD and other projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* One light theme on white, by request. Plain personal-site layout: name and intro, projects weighted by importance (one big, two medium, a short list), then experience, skills, contact. */
+:root{
+  --bg:#FFFFFF; --ink:#17181B; --muted:#5D6168; --faint:#EEF0F2; --rule:#DADDE1;
+  --link:#1F4FB8; --comp:#B9730F; --tens:#1F4FB8;
+  --f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance;font-weight:700}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* Top bar */
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding-block:20px 0}
+.name{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+header.site nav{display:flex;gap:18px;font-size:15px}
+header.site nav a{color:var(--muted);text-decoration:none}
+header.site nav a:hover{color:var(--ink);text-decoration:underline}
+
+/* Intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start;padding-block:48px 8px}
+.intro h1{font-size:clamp(34px,5vw,44px);letter-spacing:-.01em;margin-bottom:14px}
+.intro p{margin:0 0 14px;max-width:62ch}
+.intro .contact-line{font-size:15px;color:var(--muted)}
+.intro .contact-line a{white-space:nowrap}
+.intro figure{margin:0}
+.intro figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:60% 55%;border-radius:4px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.45}
+@media (max-width:760px){.intro{grid-template-columns:1fr;gap:24px;padding-top:32px}}
+
+section.block{padding-block:56px 0}
+section.block>h2{font-size:26px;margin-bottom:6px}
+section.block>.note-top{margin:0 0 26px;color:var(--muted);font-size:15px;max-width:64ch}
+
+/* Projects, weighted */
+.lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:44px}
+.lead img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%;border-radius:4px}
+.lead h3{font-size:24px;margin-bottom:4px}
+.meta{font-size:14px;color:var(--muted);margin:0 0 12px}
+.lead p,.row p{margin:0 0 12px}
+.go{font-weight:600;font-size:15.5px}
+h3 a{color:var(--ink);text-decoration:none}
+h3 a:hover{text-decoration:underline}
+.row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start;margin-bottom:36px}
+.row img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.row h3{font-size:20px;margin-bottom:3px}
+@media (max-width:760px){.lead,.row{grid-template-columns:1fr;gap:14px}.row img{aspect-ratio:16/10}}
+h3.also{font-size:17px;margin:12px 0 12px}
+.others{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}
+.others li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+.others img{width:84px;height:64px;object-fit:cover;border-radius:3px}
+.others a.t{font-weight:600;color:var(--ink);text-decoration:none}
+.others a.t:hover{text-decoration:underline}
+.others span{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+@media (max-width:700px){.others{grid-template-columns:1fr}}
+
+/* About */
+.about{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:70% 88%;border-radius:4px}
+.about p{margin:0 0 14px;max-width:62ch}
+@media (max-width:700px){.about{grid-template-columns:1fr}.about img{max-width:240px}}
+
+/* Experience */
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 24px;margin-bottom:26px}
+.job .when{font-size:14.5px;color:var(--muted);padding-top:2px}
+.job h3{font-size:18px}
+.job .org{color:var(--muted);font-size:15.5px;margin-bottom:6px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:4px}
+@media (max-width:640px){.job{grid-template-columns:1fr;gap:2px}}
+
+.skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.skills p{margin:0 0 12px}
+.skills b{display:block;font-size:15px}
+@media (max-width:700px){.skills{grid-template-columns:1fr;gap:4px}}
+
+footer#contact{margin-top:64px;border-top:1px solid var(--rule)}
+footer#contact .wrap{padding-block:36px 56px}
+footer#contact h2{font-size:22px;margin-bottom:8px}
+footer#contact p{margin:0 0 10px;max-width:62ch}
+.email{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
+.email code{font:500 16px var(--f-mono);user-select:all}
+.copyb{font:500 14px var(--f-body);padding:5px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.copyb:hover{border-color:var(--muted)}
+
+/* Project pages */
+.view[hidden]{display:none!important}
+.p-head{padding-block:28px 8px}
+.back{font-size:15px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink);text-decoration:underline}
+.p-head h1{font-size:clamp(30px,4.6vw,40px);max-width:24ch;margin:22px 0 6px;letter-spacing:-.01em}
+.p-head .meta{font-size:15px;margin-bottom:16px}
+.p-head p.intro-p{font-size:18.5px;max-width:64ch;margin:0}
+dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:22px 0 0;font-size:15.5px;max-width:720px}
+dl.facts dt{color:var(--muted)}
+dl.facts dd{margin:0}
+.p-body{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:36px 0}
+.p-body>*,.cols>*{min-width:0}
+.p-sec h2{font-size:22px;margin-bottom:10px}
+.p-sec p{margin:0 0 12px;max-width:68ch}
+.p-sec ul,.p-sec ol{margin:0 0 12px;padding-left:20px;max-width:70ch}
+.p-sec li{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:820px){.cols{grid-template-columns:1fr;gap:4px}}
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.gallery figure{margin:0;grid-column:span 4;min-width:0}
+.gallery figure.w6{grid-column:span 6}
+.gallery figure.w12{grid-column:span 12}
+.gallery .fr{border-radius:4px;overflow:hidden;background:var(--faint);aspect-ratio:4/3;cursor:zoom-in}
+.gallery .fr.tall{aspect-ratio:3/4}
+.gallery .fr.wide{aspect-ratio:16/9}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery .fr.fit img{object-fit:contain;background:#fff}
+@media (max-width:760px){.gallery figure,.gallery figure.w6{grid-column:span 12}.gallery figure.half-m{grid-column:span 6}}
+.eq{font:400 14px/1.6 var(--f-mono);background:var(--faint);padding:10px 14px;border-radius:4px;overflow-x:auto;white-space:nowrap;margin:6px 0 12px}
+ol.chain{font-size:15.5px}
+ol.chain span{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.vids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vids figure{margin:0}
+.vids video{display:block;width:100%;border-radius:4px;background:#000}
+@media (max-width:760px){.vids{grid-template-columns:1fr}}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.modes figure{margin:0}
+.modes .fr{border-radius:4px;overflow:hidden;aspect-ratio:16/10;background:var(--faint);cursor:zoom-in}
+.modes img{width:100%;height:100%;object-fit:cover}
+.modes figcaption{color:var(--ink);font-size:15px}
+.modes figcaption span{display:block;color:var(--muted);font-size:13.5px}
+@media (max-width:700px){.modes{grid-template-columns:1fr}}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px;margin-top:36px;font-size:15.5px}
+
+/* Charts */
+.fig{border:1px solid var(--rule);border-radius:4px;padding:16px}
+.fig-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+.fig-cap strong{font-size:15.5px}
+.legend{display:flex;gap:14px;font:400 12px var(--f-mono);color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.lrow{display:grid;grid-template-columns:minmax(96px,150px) 1fr 1fr;align-items:center;padding:4px 0;border-top:1px solid var(--faint)}
+.lname{font-size:13px;padding-right:10px;min-width:0}
+.lbar{display:flex;align-items:center;gap:6px;height:20px;min-width:0}
+.lbar i{display:block;height:12px;border-radius:2px}
+.comp{justify-content:flex-end;border-right:1.5px solid var(--ink)}
+.comp i{background:var(--comp)}
+.tens i{background:var(--tens)}
+.v{font:500 12px var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.v.z{color:var(--muted)}
+.axis{display:grid;grid-template-columns:minmax(96px,150px) 1fr 1fr;font:400 11px var(--f-mono);color:var(--muted);margin-top:6px}
+.axis span:nth-child(2){text-align:right;padding-right:6px}
+.axis span:nth-child(3){padding-left:6px}
+@media (max-width:480px){.lrow,.axis{grid-template-columns:84px 1fr 1fr}.lname{font-size:12px}}
+.mx-scroll{overflow-x:auto}
+table.mx{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+.mx th{font:500 11px/1.3 var(--f-mono);color:var(--muted);text-align:center;padding:0 4px 8px;vertical-align:bottom}
+.mx th[scope=row]{font:500 13px/1.3 var(--f-body);color:var(--ink);text-align:left;padding:8px 10px 8px 0;white-space:nowrap}
+.mx td{padding:6px 5px;border-top:1px solid var(--faint);border-left:1px solid var(--faint);text-align:center}
+.mx tr>th[scope=row]{border-top:1px solid var(--faint)}
+.mx .n{display:block;font:500 12px var(--f-mono);margin-bottom:3px}
+.mx .n.pk{font-weight:700}
+.mx .cb{display:flex;height:9px;position:relative}
+.mx .cb::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--ink);opacity:.45}
+.mx .h{flex:1;display:flex}
+.mx .h.l{justify-content:flex-end}
+.mx .h i{display:block;height:100%}
+.mx .h.l i{background:var(--comp);border-radius:2px 0 0 2px}
+.mx .h.r i{background:var(--tens);border-radius:0 2px 2px 0}
+.srow{display:grid;grid-template-columns:52px 46px minmax(0,1fr) 84px;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--faint)}
+.run{font:400 12px var(--f-mono);color:var(--muted)}
+.ang{font:600 14px var(--f-mono)}
+.sbar{height:14px;background:var(--faint);border-radius:2px}
+.sbar i{display:block;height:100%;background:var(--muted);opacity:.45;border-radius:2px}
+.srow.best .sbar i{background:var(--tens);opacity:1}
+.sv{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.tag{grid-column:3/5;font-size:12.5px;color:var(--link)}
+@media (max-width:480px){.srow{grid-template-columns:40px 40px minmax(0,1fr) 72px;gap:6px}}
+p.note{font-size:14px;color:var(--muted);margin-top:8px}
+
+#lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,12,.92);display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));cursor:zoom-out}
+#lb[hidden]{display:none!important}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+</style>
+
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="#" data-home>Isaac Hernandez</a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HOME ========== -->
+<div class="view" id="v-home">
+  <div class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Isaac Hernandez</h1>
+        <p>I'm a mechanical engineering student at UC Berkeley, graduating in December 2027, and I work on suspension for Berkeley Formula Racing, our internal combustion Formula SAE team.</p>
+        <p>This year most of my time has gone into one question: are the loads we design the suspension for the same loads the car actually sees? I'm putting strain gauges on the suspension members to find out.</p>
+        <p>I'm looking for a summer 2027 internship in vehicle testing, chassis, or mechanical design.</p>
+        <p class="contact-line"><a href="#contact">isaac02@berkeley.edu</a> &middot; <a href="https://linkedin.com/in/isaac-r-hernandez" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="#resume">Resume</a> &middot; <a href="https://drive.google.com/drive/folders/1g43zivyatyCkUU5Pkqu0tEK8033J8p4h" target="_blank" rel="noopener">Project files</a></p>
+      </div>
+      <figure>
+        <img src="img/fsae-car.jpg" alt="Berkeley Formula Racing car on track">
+        <figcaption>Berkeley Formula Racing's car.</figcaption>
+      </figure>
+    </section>
+
+    <section class="block" id="work">
+      <h2>Projects</h2>
+      <p class="note-top">Roughly in order of how much I'd want to talk about them in an interview. Slide decks and CAD for most of these are in my <a href="https://drive.google.com/drive/folders/1g43zivyatyCkUU5Pkqu0tEK8033J8p4h" target="_blank" rel="noopener">Google Drive folder</a>.</p>
+
+      <article class="lead">
+        <a href="#strain-gauge"><img src="img/sg-oncar-1.jpg" alt="Strain gauges and wiring on the car's front suspension tubes"></a>
+        <div>
+          <h3><a href="#strain-gauge">Suspension strain gauge load validation</a></h3>
+          <p class="meta">Berkeley Formula Racing &middot; Summer 2026 to now &middot; in progress</p>
+          <p>We broke two tie rod tabs last season, and every suspension member on the car is sized from hand calcs and FEA that nobody had checked against the real car. I handle the wiring, calibration and test planning for strain gauges on the suspension.</p>
+          <p>The car's logger couldn't read the strain amplifiers, so I built a separate ESP32 logger that streams over Wi-Fi. Static loads read correctly with the car parked. Driving data is next.</p>
+          <a class="go" href="#strain-gauge">Read the write-up</a>
+        </div>
+      </article>
+
+      <article class="row">
+        <a href="#vectus"><img src="img/vx-demo.jpg" alt="Sim rig running Assetto Corsa next to the model rear wing and pit telemetry laptop" style="object-position:60% 50%"></a>
+        <div>
+          <h3><a href="#vectus">Project Vectus: automatic rear wing</a></h3>
+          <p class="meta">ME100 class project &middot; team of 3 &middot; Fall 2026</p>
+          <p>A low-cost take on active aero for an FSAE car. An ESP32 reads steering, throttle and brake on a sim rig and moves a model rear wing between three angles. I worked on the software and firmware, including the wireless link to a pit ESP32 and the live dashboard.</p>
+          <a class="go" href="#vectus">Read the write-up</a>
+        </div>
+      </article>
+
+      <article class="row">
+        <a href="#restrictor"><img src="img/cfd-best.jpg" alt="CFD pressure and velocity contours through the restrictor" style="object-fit:contain;background:#fff;border:1px solid var(--rule)"></a>
+        <div>
+          <h3><a href="#restrictor">Intake air restrictor CFD</a></h3>
+          <p class="meta">Berkeley Formula Racing &middot; Sept. 2025</p>
+          <p>Six CFD runs on the converging angle of the 19 mm restrictor. Pressure drop went from 8,498 Pa on the first design to 2,440 Pa on the one I picked, about 71% less. The trend wasn't smooth (20&deg; beat 15&deg;), which is why I ran a sweep instead of taking an angle straight from the papers.</p>
+          <a class="go" href="#restrictor">Read the write-up</a>
+        </div>
+      </article>
+
+      <article class="row">
+        <a href="#naira"><img src="img/naira-cad.jpg" alt="CAD render of the NAIRA test vehicle" style="object-fit:contain;background:#000"></a>
+        <div>
+          <h3><a href="#naira">NAIRA driver-assist box</a></h3>
+          <p class="meta">Summer design program &middot; team of 5 &middot; July to Aug. 2025</p>
+          <p>A retrofit box that tells the driver when to ease off or speed up, built with an Arduino, an ultrasonic sensor and an IMU, plus two small test vehicles to try the logic. Won Best Prototype and Best Presentation out of 20+ teams.</p>
+          <a class="go" href="#naira">Read the write-up</a>
+        </div>
+      </article>
+
+      <article class="row">
+        <a href="#intake"><img src="img/intake-bay.jpg" alt="Engine bay with the 3D printed intake and cone filter installed"></a>
+        <div>
+          <h3><a href="#intake">Printed intake for my 4Runner</a></h3>
+          <p class="meta">Personal &middot; Dec. 2022</p>
+          <p>The first part I designed that went on a car. I 3D scanned the engine bay of my 2000 4Runner and printed a polycarbonate cone filter adapter with a mount for the stock MAF sensor. It ran for over a year.</p>
+          <a class="go" href="#intake">Read the write-up</a>
+        </div>
+      </article>
+
+      <h3 class="also">Smaller projects</h3>
+      <ul class="others">
+        <li><a href="#backup-camera"><img src="img/cam-mount.jpg" alt="Orange 3D printed camera mount on a car headliner"></a><div><a class="t" href="#backup-camera">Raspberry Pi backup camera</a><span>Dec. 2024. Pi Zero 2 W, printed mounts, a limit switch on the shifter.</span></div></li>
+        <li><a href="#led-sign"><img src="img/mesa-final.jpg" alt="Finished LED sign glowing green"></a><div><a class="t" href="#led-sign">LED sign housing</a><span>MESA team build. I did the printed housing.</span></div></li>
+        <li><a href="#turbine-pump"><img src="img/pump-print.jpg" alt="Printed black pump housing"></a><div><a class="t" href="#turbine-pump">Pump-as-turbine</a><span>Three printed parts with a full drawing package.</span></div></li>
+        <li><a href="#seawater"><img src="img/sea-poster.jpg" alt="Research poster on seawater carbonate before and after rain" style="object-position:top"></a><div><a class="t" href="#seawater">Seawater carbonate after rain</a><span>Field sampling and titrations at three San Diego beaches.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="block" id="about">
+      <h2>About</h2>
+      <div class="about" style="margin-top:16px">
+        <img src="img/me-sunset.jpg" alt="Isaac Hernandez standing on the tarmac at sunset">
+        <div>
+          <p>I got into engineering through cars. Right out of high school I bought a 3D printer and used it to make an intake for my 4Runner, and I've been designing and breaking parts ever since.</p>
+          <p>That led to a job keeping a 3D print farm running in San Diego, two associate degrees at MiraCosta College, and then a transfer to Berkeley, where I joined the Formula SAE team.</p>
+          <p>The work I like most is testing: building something, measuring it, and finding out where the numbers on paper were wrong.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="experience">
+      <h2>Experience</h2>
+      <div style="margin-top:18px">
+        <div class="job">
+          <div class="when">Oct. 2025 to now<br>Berkeley, CA</div>
+          <div>
+            <h3>Suspension Engineer</h3>
+            <div class="org">Berkeley Formula Racing (Formula SAE)</div>
+            <ul>
+              <li>Leading suspension load validation: strain gauges on structural members to check our FEA models against measured loads.</li>
+              <li>Redesigned the steering rack mount in SolidWorks and ANSYS. The pillow blocks came out 10% lighter with a minimum factor of safety of 1.4.</li>
+              <li>Printed carbon fiber nylon welding jigs held to &plusmn;0.2 mm.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Feb. to July 2025<br>San Diego, CA</div>
+          <div>
+            <h3>Repair Engineer</h3>
+            <div class="org">Incept3D</div>
+            <ul>
+              <li>Ran day-to-day operation of a 3D print farm and tracked down mechanical and software failures.</li>
+              <li>Redesigned parts on the farm's DIY printers so they broke less often.</li>
+              <li>Worked with clients to fix their CAD and get printable, functional parts out.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Summer 2023<br>Berkeley, CA</div>
+          <div>
+            <h3>Research Intern</h3>
+            <div class="org">Berkeley Transfer-to-Excellence</div>
+            <ul>
+              <li>Studied how people sort complex 3D objects into categories, as part of conceptual design research.</li>
+              <li>Processed the experiment data in Python to find which features people sorted by.</li>
+              <li>Presented a poster at Berkeley and at the NDiSTEM Conference in Portland, OR.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <h2>Skills and education</h2>
+      <div class="skills" style="margin-top:16px">
+        <div>
+          <p><b>CAD and analysis</b>SolidWorks (certified), ANSYS Mechanical, SolidWorks Flow Simulation, Fusion 360, Onshape, AutoCAD</p>
+          <p><b>Testing and data</b>Instron, strain gauges and bridge circuits, CAN bus, ESP32 in C++, Python, MATLAB</p>
+          <p><b>Shop</b>Manual mill and lathe, carbon fiber layup, 3D printing (polycarbonate, CF nylon), laser cutting, soldering</p>
+        </div>
+        <div>
+          <p><b>UC Berkeley</b>B.S. Mechanical Engineering, Dec. 2027<br><span class="muted">Dynamics, thermodynamics, GD&amp;T and metrology</span></p>
+          <p><b>MiraCosta College</b>A.A. Math and Science, A.A. Mechanical Design, May 2025</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ========== STRAIN GAUGE ========== -->
+<div class="view" id="v-strain-gauge" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>Suspension strain gauge load validation</h1>
+      <p class="meta">Berkeley Formula Racing, B27 car &middot; Summer 2026 to now &middot; in progress</p>
+      <p class="intro-p">Last season our car broke two tie rod tabs. Every suspension member is sized from hand calcs and FEA, and those leave out things like tire model error, brake bias and chassis flex. This project puts strain gauges on the suspension so we can see what each member actually carries and compare it to what we designed for.</p>
+      <dl class="facts">
+        <dt>My part</dt><dd>Electrical integration, calibration, test planning, and the standalone data logger</dd>
+        <dt>Limits</dt><dd>About three weeks for the first round, under $400, four amplifiers, axial loads only</dd>
+        <dt>Tools</dt><dd>Instron, IZZE SGAMP V2 amps, ESP32-S3, Python</dd>
+      </dl>
+    </header>
+    <div class="p-body">
+      <div class="gallery">
+        <figure class="w6 half-m"><div class="fr tall"><img src="img/sg-oncar-1.jpg" alt="Front corner of the car with strain gauges, green tape and connectors on each suspension tube"></div><figcaption>One corner of the car, gauged and wired</figcaption></figure>
+        <figure class="w6 half-m"><div class="fr tall"><img src="img/sg-oncar-2.jpg" alt="Close view of gauged suspension tubes with harness and Deutsch connectors"></div><figcaption>Each member has its own connector so it can come off the car</figcaption></figure>
+      </div>
+
+      <div class="p-sec">
+        <h2>Gauges and bridge</h2>
+        <p>The gauge choice and bridge layout were decided by the team before I took this on, so I can't take credit for them. I work with them every day, though, and here's why they make sense.</p>
+        <div class="cols">
+          <ul>
+            <li><b>Gauge:</b> Omega SGT-1/350-XY11, a biaxial 90&deg; rosette. 350&nbsp;&Omega; draws less excitation current and self-heats less than 120&nbsp;&Omega;, the gauge length fits the uniform-strain part of the tube, and it's temperature-compensated for steel.</li>
+            <li><b>Bridge:</b> full Wheatstone, with axial and transverse gauges on opposite sides of each tube. Temperature and first-order bending cancel out, axial strain adds, and the transverse pair adds a bit more output through Poisson's ratio.</li>
+          </ul>
+          <div>
+            <div class="eq">V<sub>out</sub> = V<sub>exc</sub>[R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) &minus; R<sub>4</sub>/(R<sub>3</sub>+R<sub>4</sub>)]</div>
+            <div class="eq">&epsilon; = (&Delta;R/R)/GF &nbsp;&nbsp; F = EA&epsilon;</div>
+          </div>
+        </div>
+        <p style="margin-top:6px">From load to number, the signal goes:</p>
+        <ol class="chain">
+          <li>Suspension load <span>lbf</span></li>
+          <li>Strain in the member <span>&micro;&epsilon;</span></li>
+          <li>Gauge resistance change <span>&Delta;R</span></li>
+          <li>Full bridge output <span>&micro;V</span></li>
+          <li>IZZE SGAMP V2 amplifier <span>mV, 4 V excitation</span></li>
+          <li>ADC <span>counts</span></li>
+          <li>CAN message to the logger</li>
+          <li>Calibration factor <span>lbf/&micro;V</span></li>
+          <li>Force estimate <span>lbf</span></li>
+        </ol>
+      </div>
+
+      <div class="p-sec">
+        <h2>Calibrating each member</h2>
+        <p>Each gauged tube goes in the Instron and gets pulled in tension with a known force, three runs per member. Before every run I re-zero the Instron and record the bridge baseline.</p>
+        <p>A Python script lines up the Instron force and amplifier voltage with cross-correlation, fits both ramps over the same interval, and divides the slopes to get that member's lbf per &micro;V. I also check linearity, baseline drift, polarity, and how close we get to saturating the amp.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w6 half-m"><div class="fr tall"><img src="img/sg-instron-aarm.jpg" alt="Instrumented A-arm tube clamped in an Instron"></div><figcaption>A-arm tube on the Instron</figcaption></figure>
+        <figure class="w6 half-m"><div class="fr tall"><img src="img/sg-instron-tube.jpg" alt="Single gauged tube in Instron grips"></div><figcaption>Single member in the grips</figcaption></figure>
+      </div>
+
+      <div class="p-sec">
+        <h2>Why I built a separate logger</h2>
+        <p>The plan was to read the amplifiers through the car's existing logger, but it couldn't capture them. Instead of waiting on that, I built a standalone one.</p>
+        <p>It started on a breadboard (ESP32-S3 Feather, TJA1050 CAN transceiver, microSD module) to prove the amps could be read at all. Then I soldered the same parts to perfboard and put them in a printed enclosure with heat-set inserts, a screw-on lid and sealed automotive connectors. On the car it runs its own CAN bus with the amplifiers and streams to a laptop over Wi-Fi.</p>
+        <p>To line the gauge data up with the car's main log, the driver double-taps the steering wheel marker button. That pattern shows up in both logs, and a Python script matches them.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w6"><div class="fr"><img src="img/daq-breadboard.jpg" alt="ESP32 Feather, SD card module and CAN transceiver wired on a breadboard"></div><figcaption>Breadboard version</figcaption></figure>
+        <figure class="w6"><div class="fr"><img src="img/daq-final.jpg" alt="Finished logger: perfboard with ESP32-S3 Feather in a black printed enclosure with a Deutsch connector and USB cable"></div><figcaption>Finished logger before mounting</figcaption></figure>
+        <figure class="half-m"><div class="fr tall"><img src="img/daq-angle.jpg" alt="Printed enclosure with two grey automotive connectors, lid beside it"></div><figcaption>Enclosure with the connectors</figcaption></figure>
+        <figure class="half-m"><div class="fr tall"><img src="img/daq-top.jpg" alt="Top view of the perfboard with ESP32 Feather, SD module and CAN transceiver in the enclosure"></div><figcaption>ESP32-S3, microSD and CAN transceiver</figcaption></figure>
+        <figure><div class="fr tall"><img src="img/daq-incar.jpg" alt="Amplifiers and wiring harness mounted inside the car"></div><figcaption>Amps and harness in the car</figcaption></figure>
+      </div>
+
+      <div class="p-sec">
+        <h2>On the car</h2>
+        <div class="vids">
+          <figure><video controls preload="none" playsinline poster="img/vid-telemetry.jpg"><source src="media/telemetry.mp4" type="video/mp4"></video><figcaption>Pushing on a corner by hand while the logger streams force readings over Wi-Fi</figcaption></figure>
+          <figure><video controls preload="none" playsinline poster="img/vid-car.jpg"><source src="media/car-running.mp4" type="video/mp4"></video><figcaption>The car running</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="p-sec">
+        <h2>What it can't do yet</h2>
+        <ul>
+          <li>Four amplifiers means four members at a time, so a full corner takes more than one test day.</li>
+          <li>It only measures axial load. Bending in a member isn't captured.</li>
+          <li>The wire-lead gauges are vulnerable to vibration. The next revision switches to solder-pad rosettes (Omega SGT-2-ELEMENT90).</li>
+          <li>Before trusting driving data I still need to sort out noise (EMI and vibration) and check zero-load drift.</li>
+        </ul>
+      </div>
+
+      <div class="gallery">
+        <figure class="w12"><div class="fr" style="aspect-ratio:auto;background:#000"><img src="img/sg-cad.jpg" alt="CAD of the front and rear suspension assemblies" style="object-fit:contain"></div><figcaption>Front and rear suspension assemblies</figcaption></figure>
+      </div>
+
+      <div class="p-sec">
+        <h2>The loads we're checking</h2>
+        <p>Our design loads come from WinGeo for six load cases. Once there's driving data, these are the numbers the gauges get compared against.</p>
+        <div class="fig" role="figure" aria-label="Predicted front suspension member loads for each load case">
+          <div class="fig-cap"><strong>Predicted front member loads, WinGeo (lbf)</strong><span class="legend"><span><i style="background:var(--comp)"></i>Compression (&minus;)</span><span><i style="background:var(--tens)"></i>Tension (+)</span></span></div>
+          <div class="mx-scroll">
+<table class="mx"><thead><tr><th></th><th scope="col">3 G bump</th><th scope="col">2 G corner, inside</th><th scope="col">2 G corner, outside</th><th scope="col">2.2 G braking</th><th scope="col">1.3 G reverse braking</th><th scope="col">1.5 G bump</th></tr></thead><tbody>
+<tr><th scope="row">Lower A-arm, fwd</th><td><span class="n">+38</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:2.9%"></i></div></div></td><td><span class="n">+95</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:7.3%"></i></div></div></td><td><span class="n">&minus;458</span><div class="cb"><div class="h l"><i style="width:35.2%"></i></div><div class="h r"></div></div></td><td><span class="n pk">+1,235</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:95.0%"></i></div></div></td><td><span class="n">&minus;709</span><div class="cb"><div class="h l"><i style="width:54.5%"></i></div><div class="h r"></div></div></td><td><span class="n">+22</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:1.7%"></i></div></div></td></tr>
+<tr><th scope="row">Lower A-arm, rear</th><td><span class="n">+128</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:9.8%"></i></div></div></td><td><span class="n">+79</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:6.1%"></i></div></div></td><td><span class="n">&minus;245</span><div class="cb"><div class="h l"><i style="width:18.8%"></i></div><div class="h r"></div></div></td><td><span class="n pk">&minus;733</span><div class="cb"><div class="h l"><i style="width:56.4%"></i></div><div class="h r"></div></div></td><td><span class="n">+502</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:38.6%"></i></div></div></td><td><span class="n">+72</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:5.5%"></i></div></div></td></tr>
+<tr><th scope="row">Upper A-arm, fwd</th><td><span class="n">&minus;47</span><div class="cb"><div class="h l"><i style="width:3.6%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;29</span><div class="cb"><div class="h l"><i style="width:2.2%"></i></div><div class="h r"></div></div></td><td><span class="n">+88</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:6.8%"></i></div></div></td><td><span class="n pk">&minus;247</span><div class="cb"><div class="h l"><i style="width:19.0%"></i></div><div class="h r"></div></div></td><td><span class="n">+121</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:9.3%"></i></div></div></td><td><span class="n">&minus;27</span><div class="cb"><div class="h l"><i style="width:2.1%"></i></div><div class="h r"></div></div></td></tr>
+<tr><th scope="row">Upper A-arm, rear</th><td><span class="n">&minus;94</span><div class="cb"><div class="h l"><i style="width:7.2%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;33</span><div class="cb"><div class="h l"><i style="width:2.5%"></i></div><div class="h r"></div></div></td><td><span class="n">+41</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:3.2%"></i></div></div></td><td><span class="n pk">+287</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:22.1%"></i></div></div></td><td><span class="n">&minus;221</span><div class="cb"><div class="h l"><i style="width:17.0%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;54</span><div class="cb"><div class="h l"><i style="width:4.2%"></i></div><div class="h r"></div></div></td></tr>
+<tr><th scope="row">Toe link</th><td><span class="n">&minus;49</span><div class="cb"><div class="h l"><i style="width:3.8%"></i></div><div class="h r"></div></div></td><td><span class="n">+17</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:1.3%"></i></div></div></td><td><span class="n">&minus;161</span><div class="cb"><div class="h l"><i style="width:12.4%"></i></div><div class="h r"></div></div></td><td><span class="n pk">+499</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:38.4%"></i></div></div></td><td><span class="n">&minus;321</span><div class="cb"><div class="h l"><i style="width:24.7%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;28</span><div class="cb"><div class="h l"><i style="width:2.2%"></i></div><div class="h r"></div></div></td></tr>
+<tr><th scope="row">Lower ball joint</th><td><span class="n pk">&minus;497</span><div class="cb"><div class="h l"><i style="width:38.2%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;78</span><div class="cb"><div class="h l"><i style="width:6.0%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;287</span><div class="cb"><div class="h l"><i style="width:22.1%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;288</span><div class="cb"><div class="h l"><i style="width:22.2%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;98</span><div class="cb"><div class="h l"><i style="width:7.5%"></i></div><div class="h r"></div></div></td><td><span class="n">&minus;282</span><div class="cb"><div class="h l"><i style="width:21.7%"></i></div><div class="h r"></div></div></td></tr>
+<tr><th scope="row">Pull rod</th><td><span class="n pk">+1,277</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:98.2%"></i></div></div></td><td><span class="n">+201</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:15.5%"></i></div></div></td><td><span class="n">+738</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:56.8%"></i></div></div></td><td><span class="n">+739</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:56.8%"></i></div></div></td><td><span class="n">+251</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:19.3%"></i></div></div></td><td><span class="n">+724</span><div class="cb"><div class="h l"></div><div class="h r"><i style="width:55.7%"></i></div></div></td></tr>
+</tbody></table>
+          </div>
+        </div>
+        <p class="note">Right front wheel. Each bar starts from zero at the center of its cell, all on one scale. The biggest load on each member is in bold.</p>
+        <div class="fig" role="figure" aria-label="Largest predicted compression and tension on each member" style="margin-top:18px">
+          <div class="fig-cap"><strong>Largest load on each member, all six cases (lbf)</strong><span class="legend"><span><i style="background:var(--comp)"></i>Max compression</span><span><i style="background:var(--tens)"></i>Max tension</span></span></div>
+<div class="lrow"><span class="lname">Lower A-arm, fwd</span>
+<div class="lbar comp"><span class="v">709</span><i style="width:54.5%"></i></div>
+<div class="lbar tens"><i style="width:95.0%"></i><span class="v">1,235</span></div></div>
+<div class="lrow"><span class="lname">Lower A-arm, rear</span>
+<div class="lbar comp"><span class="v">733</span><i style="width:56.4%"></i></div>
+<div class="lbar tens"><i style="width:38.6%"></i><span class="v">502</span></div></div>
+<div class="lrow"><span class="lname">Upper A-arm, fwd</span>
+<div class="lbar comp"><span class="v">247</span><i style="width:19.0%"></i></div>
+<div class="lbar tens"><i style="width:9.3%"></i><span class="v">121</span></div></div>
+<div class="lrow"><span class="lname">Upper A-arm, rear</span>
+<div class="lbar comp"><span class="v">221</span><i style="width:17.0%"></i></div>
+<div class="lbar tens"><i style="width:22.1%"></i><span class="v">287</span></div></div>
+<div class="lrow"><span class="lname">Toe link</span>
+<div class="lbar comp"><span class="v">321</span><i style="width:24.7%"></i></div>
+<div class="lbar tens"><i style="width:38.4%"></i><span class="v">499</span></div></div>
+<div class="lrow"><span class="lname">Lower ball joint</span>
+<div class="lbar comp"><span class="v">497</span><i style="width:38.2%"></i></div>
+<div class="lbar tens"><i style="width:0.0%"></i><span class="v z">0</span></div></div>
+<div class="lrow"><span class="lname">Pull rod</span>
+<div class="lbar comp"><span class="v z">0</span><i style="width:0.0%"></i></div>
+<div class="lbar tens"><i style="width:98.2%"></i><span class="v">1,277</span></div></div>
+          <div class="axis"><span></span><span>&larr; compression</span><span>tension &rarr;</span></div>
+        </div>
+        <p class="note">The pull rod sees the biggest single load, 1,277 lbf in tension in the 3 G bump case. The forward lower A-arm tube is close behind at 1,235 lbf under 2.2 G braking.</p>
+      </div>
+
+      <div class="p-sec">
+        <h2>Where it's at</h2>
+        <p>Gauges are on and bench-calibrated, and the logger reads static loads correctly with the car parked. Next is data while driving, then the noise and drift checks, then comparing measured loads to the table above.</p>
+      </div>
+    </div>
+    <nav class="next"><a href="#work">&larr; All projects</a><a href="#vectus">Next: Project Vectus</a></nav>
+  </div>
+</div>
+
+<!-- ========== VECTUS ========== -->
+<div class="view" id="v-vectus" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>Project Vectus: automatic rear wing</h1>
+      <p class="meta">ME100, UC Berkeley &middot; team of 3 &middot; Fall 2026</p>
+      <p class="intro-p">Our FSAE car's rear wing helps in corners but costs speed on every straight. F1 teams deal with that by changing the wing angle mid-lap. For ME100 we built a low-cost version that reads what the driver is doing and moves the wing by itself, and demoed it on a sim rig running Assetto Corsa.</p>
+      <dl class="facts">
+        <dt>My part</dt><dd>Software and firmware</dd>
+        <dt>Controller</dt><dd>ESP32-S3 TFT Feather</dd>
+        <dt>Telemetry</dt><dd>ESP-NOW to a second ESP32 in the pits</dd>
+      </dl>
+    </header>
+    <div class="p-body">
+      <div class="p-sec">
+        <h2>When the wing moves</h2>
+        <p>There's no button for the driver. The controller picks one of three positions from throttle, brake force and steering angle.</p>
+      </div>
+      <div class="modes">
+        <figure><div class="fr"><img src="img/vx-mindrag.jpg" alt="Model wing lying nearly flat"></div><figcaption><b>Flat</b> on straights<span>Throttle down, no brake, steering within &plusmn;13&deg;</span></figcaption></figure>
+        <figure><div class="fr"><img src="img/vx-downforce.jpg" alt="Model wing tilted at a downforce angle"></div><figcaption><b>Downforce</b> in corners<span>Steering past &plusmn;13&deg;, whatever the pedals are doing</span></figcaption></figure>
+        <figure><div class="fr"><img src="img/vx-maxdrag.jpg" alt="Model wing standing near vertical"></div><figcaption><b>Air brake</b> under braking<span>Off throttle and brake force above 60%</span></figcaption></figure>
+      </div>
+      <div class="p-sec">
+        <div class="cols">
+          <div>
+            <h2>On the rig</h2>
+            <ul>
+              <li>An AS5600 magnetic encoder reads steering angle, a KW12-3 limit switch reads throttle, and an Adafruit 4540 load cell reads brake force.</li>
+              <li>The ESP32-S3 runs the mode logic and also shows up to Assetto Corsa as the game controller.</li>
+              <li>An MG996R servo sets the wing angle. LEDs and a speaker tell the driver which mode it's in.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>In the pits</h2>
+            <ul>
+              <li>The onboard ESP32 sends sensor readings, wing mode and wing angle over ESP-NOW to a second ESP32, so there's no cable to the car.</li>
+              <li>A dashboard shows steering, pedals, wing mode and angle live, plus the last 20 seconds of inputs, and can save a log to look at after a run.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="w12"><div class="fr wide" style="background:#0b0d12"><img src="img/vx-dash.jpg" alt="Pit dashboard showing the wing set to 30 degrees in max downforce mode, steering at 48.1 degrees, brake at 100 percent, and a 20 second input trace" style="object-fit:contain"></div><figcaption>The pit dashboard mid-corner: wing at 30&deg;, steering at 48&deg;, full brake</figcaption></figure>
+        <figure class="w6"><div class="fr"><img src="img/vx-encoder.jpg" alt="Magnetic encoder mounted at the steering wheel"></div><figcaption>Encoder on the steering wheel</figcaption></figure>
+        <figure class="w6"><div class="fr"><img src="img/vx-loadcell.jpg" alt="Load cell fitted to the brake pedal"></div><figcaption>Load cell on the brake pedal</figcaption></figure>
+        <figure class="half-m"><div class="fr tall"><img src="img/vx-switch.jpg" alt="Limit switch at the throttle pedal"></div><figcaption>Throttle limit switch</figcaption></figure>
+        <figure class="half-m"><div class="fr tall"><img src="img/vx-leds.jpg" alt="Three LEDs labeled min drag, max drag and max downforce"></div><figcaption>Mode LEDs</figcaption></figure>
+        <figure><div class="fr tall"><img src="img/vx-servo.jpg" alt="Servo driving the model wing on a wooden stand"></div><figcaption>Servo and model wing</figcaption></figure>
+      </div>
+      <div class="p-sec">
+        <h2>Demo day</h2>
+        <p>We presented it running live. Someone drove laps in Assetto Corsa while the model wing flipped between positions next to the screen and the dashboard updated on a separate laptop.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w12"><div class="fr wide"><img src="img/vx-demo.jpg" alt="Driver at the sim rig with the model wing and pit laptop on the desk"></div><figcaption>The rig at the demo</figcaption></figure>
+      </div>
+    </div>
+    <nav class="next"><a href="#strain-gauge">&larr; Strain gauge validation</a><a href="#restrictor">Next: Intake restrictor</a></nav>
+  </div>
+</div>
+
+<!-- ========== RESTRICTOR ========== -->
+<div class="view" id="v-restrictor" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>Intake air restrictor CFD</h1>
+      <p class="meta">Berkeley Formula Racing &middot; Sept. 2025</p>
+      <p class="intro-p">FSAE rules make all of the engine's air pass through a 19 mm hole. The shape on either side of that hole decides how much pressure you lose getting through it. I modeled a converging-diverging restrictor and swept the converging angle in CFD.</p>
+      <dl class="facts">
+        <dt>Result</dt><dd>8,498 Pa down to 2,440 Pa simulated pressure drop, about 71% less</dd>
+        <dt>Picked</dt><dd>11&deg; converging, 6&deg; diverging</dd>
+        <dt>Limits</dt><dd>19 mm max throat, 10 in long, 2.5 in wide</dd>
+        <dt>Tools</dt><dd>SolidWorks, SolidWorks Flow Simulation</dd>
+      </dl>
+    </header>
+    <div class="p-body">
+      <div class="p-sec">
+        <h2>How I ran it</h2>
+        <p>Four papers (academic and SAE) pointed to a converging angle somewhere between 10&deg; and 25&deg; and a 6&deg; diverging angle. Packaging space on the car wasn't fixed yet, so I set up SolidWorks equations to drive the restrictor length from the angles. Every run used the intake pressure at max RPM, and I compared pressure drop across the restrictor.</p>
+      </div>
+      <div class="fig" role="figure" aria-label="Pressure drop by converging angle">
+        <div class="fig-cap"><strong>Simulated pressure drop by converging angle, in the order I ran them</strong><span class="legend">diverging angle fixed at 6&deg;</span></div>
+<div class="srow"><span class="run">Run 1</span><span class="ang">25&deg;</span><div class="sbar"><i style="width:94.4%"></i></div><span class="sv">8,498 Pa</span></div>
+<div class="srow"><span class="run">Run 2</span><span class="ang">20&deg;</span><div class="sbar"><i style="width:29.7%"></i></div><span class="sv">2,674 Pa</span></div>
+<div class="srow"><span class="run">Run 3</span><span class="ang">15&deg;</span><div class="sbar"><i style="width:63.4%"></i></div><span class="sv">5,710 Pa</span></div>
+<div class="srow"><span class="run">Run 4</span><span class="ang">10&deg;</span><div class="sbar"><i style="width:44.1%"></i></div><span class="sv">3,972 Pa</span></div>
+<div class="srow"><span class="run">Run 5</span><span class="ang">10.5&deg;</span><div class="sbar"><i style="width:80.4%"></i></div><span class="sv">7,238 Pa</span></div>
+<div class="srow best"><span class="run">Run 6</span><span class="ang">11&deg;</span><div class="sbar"><i style="width:27.1%"></i></div><span class="sv">2,440 Pa</span><span class="tag">Picked this one</span></div>
+      </div>
+      <div class="p-sec">
+        <h2>What I noticed</h2>
+        <ul>
+          <li>Pressure drop didn't go down smoothly as the angle changed. 20&deg; beat 15&deg;, and 10.5&deg; was worse than both 10&deg; and 11&deg;. If I'd picked one angle from the papers I would have missed the best result.</li>
+          <li>I lost one run by editing a shared configuration and saving over it. Now every variant gets its own saved configuration.</li>
+          <li>Six runs is still a coarse sweep, and nothing here has been checked against a flow bench yet.</li>
+        </ul>
+        <p>The plan for the real part is carbon fiber laid up over a soluble 3D printed mold, then dissolving the mold out.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w6"><div class="fr wide fit"><img src="img/cfd-initial.jpg" alt="CFD pressure contours for the 25 degree design"></div><figcaption>First design, 25&deg;: 8,497.57 Pa</figcaption></figure>
+        <figure class="w6"><div class="fr wide fit"><img src="img/cfd-best.jpg" alt="CFD contours for the selected 11 degree design"></div><figcaption>11&deg; / 6&deg;: 2,439.54 Pa</figcaption></figure>
+      </div>
+    </div>
+    <nav class="next"><a href="#vectus">&larr; Project Vectus</a><a href="#naira">Next: NAIRA</a></nav>
+  </div>
+</div>
+
+<!-- ========== NAIRA ========== -->
+<div class="view" id="v-naira" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>NAIRA driver-assist box</h1>
+      <p class="meta">Team of 5 &middot; July to Aug. 2025 &middot; Best Prototype and Best Presentation, 20+ teams</p>
+      <p class="intro-p">Adaptive cruise control only reacts to the car directly ahead and shuts off at low speed. NAIRA is a box you can add to any car that tells the driver when to ease off or speed up to keep traffic moving. It never takes control. We had older drivers with reduced speed perception in mind.</p>
+    </header>
+    <div class="p-body">
+      <div class="gallery">
+        <figure class="w6"><div class="fr" style="background:#000"><img src="img/naira-cad.jpg" alt="CAD render of the assembled test vehicle" style="object-fit:contain"></div><figcaption>Test vehicle CAD</figcaption></figure>
+        <figure class="w6"><div class="fr" style="background:#000"><img src="img/naira-exploded.jpg" alt="Exploded view of the test vehicle with Arduino, sensor and motor" style="object-fit:contain"></div><figcaption>Exploded view: chassis, drive motor, Arduino, ultrasonic sensor</figcaption></figure>
+      </div>
+      <div class="p-sec">
+        <h2>What we built</h2>
+        <p>The box itself has an ultrasonic distance sensor, a Wi-Fi Arduino with a gyroscope and accelerometer, and red, yellow and green LEDs for the driver. To test the alert logic live, we designed and printed two small test vehicles that could follow each other.</p>
+        <p>We worked through a SPRINT design process over the program and presented to a panel at the end.</p>
+      </div>
+    </div>
+    <nav class="next"><a href="#restrictor">&larr; Intake restrictor</a><a href="#intake">Next: 4Runner intake</a></nav>
+  </div>
+</div>
+
+<!-- ========== INTAKE ========== -->
+<div class="view" id="v-intake" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>Printed intake for my 4Runner</h1>
+      <p class="meta">Personal project &middot; Dec. 2022</p>
+      <p class="intro-p">Right out of high school, with a new 3D printer, I swapped the factory airbox on my 2000 Toyota 4Runner (3.4 L V6) for a cone filter, using parts I designed and printed myself.</p>
+    </header>
+    <div class="p-body">
+      <div class="p-sec">
+        <div class="cols">
+          <div>
+            <h2>Design</h2>
+            <ul>
+              <li>3D scanned the engine bay and used the scan as the reference for everything.</li>
+              <li>Took dimensions off the stock intake parts so it would bolt up.</li>
+              <li>Built in a mount for the factory MAF sensor so the engine computer still read airflow correctly.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Build</h2>
+            <ul>
+              <li>Engine bay parts need to survive 149&nbsp;&deg;C and up, so I used polycarbonate and built an enclosure for the printer so it could hold the temperature PC needs.</li>
+              <li>Checked the parts in SolidWorks simulation. They ran for over a year with no problems before I went back to stock.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="w6"><div class="fr fit"><img src="img/intake-scan.jpg" alt="3D scan of the engine bay"></div><figcaption>Engine bay scan</figcaption></figure>
+        <figure class="w6"><div class="fr"><img src="img/intake-cad.jpg" alt="SolidWorks model of filter adapter with MAF housing"></div><figcaption>Filter adapter with the MAF housing</figcaption></figure>
+        <figure class="half-m"><div class="fr tall"><img src="img/intake-enclosure.jpg" alt="Printer enclosure with LED lighting"></div><figcaption>The printer enclosure I built</figcaption></figure>
+        <figure class="half-m"><div class="fr tall"><img src="img/intake-print.jpg" alt="Printed intake part on the print bed"></div><figcaption>Fresh off the printer</figcaption></figure>
+        <figure><div class="fr tall"><img src="img/intake-bay.jpg" alt="Installed intake in the engine bay"></div><figcaption>Installed</figcaption></figure>
+      </div>
+    </div>
+    <nav class="next"><a href="#naira">&larr; NAIRA</a><a href="#backup-camera">Next: Backup camera</a></nav>
+  </div>
+</div>
+
+<!-- ========== CAMERA ========== -->
+<div class="view" id="v-backup-camera" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>Raspberry Pi backup camera</h1>
+      <p class="meta">Personal project &middot; Dec. 2024</p>
+      <p class="intro-p">A backup camera for the 4Runner. A Raspberry Pi Zero 2 W runs a camera module, a limit switch on the shifter turns it on in reverse, and the picture goes out over HDMI.</p>
+    </header>
+    <div class="p-body">
+      <div class="gallery">
+        <figure class="w6"><div class="fr" style="aspect-ratio:1/1"><img src="img/cam-assembly.jpg" alt="Full backup camera assembly laid out: Raspberry Pi in a heatsink case, ribbon cable to the camera in its printed mount, limit switch, HDMI and USB power cables"></div><figcaption>Everything laid out: Pi in a heatsink case, camera in its printed mount, limit switch, HDMI and power</figcaption></figure>
+        <figure class="w6"><div class="fr" style="aspect-ratio:1/1"><img src="img/cam-mount.jpg" alt="Printed adjustable camera mount on the headliner"></div><figcaption>Adjustable printed mount on the rear headliner</figcaption></figure>
+        <figure><div class="fr"><img src="img/cam-switch.jpg" alt="Limit switch in an orange printed bracket beside the gear shifter"></div><figcaption>Limit switch at the shifter</figcaption></figure>
+        <figure><div class="fr"><img src="img/cam-dash.jpg" alt="Printed ribbon cable housing on the dashboard"></div><figcaption>Cable cover on the dash</figcaption></figure>
+        <figure><div class="fr"><img src="img/cam-view.jpg" alt="View through the rear window"></div><figcaption>What the camera sees</figcaption></figure>
+      </div>
+    </div>
+    <nav class="next"><a href="#intake">&larr; 4Runner intake</a><a href="#led-sign">Next: LED sign</a></nav>
+  </div>
+</div>
+
+<!-- ========== LED SIGN ========== -->
+<div class="view" id="v-led-sign" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>LED sign housing</h1>
+      <p class="meta">MESA team build &middot; mechanical side</p>
+      <p class="intro-p">A scrolling LED sign. The electrical group did the Arduino code and soldering. I designed and printed the housing: 791.54 g of PLA+ on a Prusa XL, about 20.5 hours of printing.</p>
+    </header>
+    <div class="p-body">
+      <div class="p-sec">
+        <p>It started as a wall-mounted box with a press-fit lid, and I changed it to a triangular prism that sits on a desk. Rails hold the LED strips parallel without glue, an acrylic window covers the front, and channels and lips hide the wiring and solder pads. I trimmed wall thickness and volume to keep the material cost down.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w6"><div class="fr" style="background:#2d2d2d"><img src="img/mesa-cad.jpg" alt="CAD of LED rail plate and prism housing" style="object-fit:contain"></div><figcaption>Rail plate and housing in CAD</figcaption></figure>
+        <figure class="w6"><div class="fr"><img src="img/mesa-final.jpg" alt="Finished sign displaying green text"></div><figcaption>Finished sign</figcaption></figure>
+      </div>
+    </div>
+    <nav class="next"><a href="#backup-camera">&larr; Backup camera</a><a href="#turbine-pump">Next: Pump-as-turbine</a></nav>
+  </div>
+</div>
+
+<!-- ========== PUMP ========== -->
+<div class="view" id="v-turbine-pump" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>Pump-as-turbine</h1>
+      <p class="meta">2021</p>
+      <p class="intro-p">A small water pump that can also run backwards as a turbine. I modeled it in AutoCAD and SolidWorks, made a full drawing with a bill of materials for DSGN 110 at MiraCosta, and printed it in polycarbonate. It's three printed parts held together with two sets of #8 screws.</p>
+    </header>
+    <div class="p-body">
+      <div class="gallery">
+        <figure class="w6"><div class="fr fit"><img src="img/pump-cad.jpg" alt="Exploded SolidWorks model of the pump"></div><figcaption>Exploded view: lid, impeller, base</figcaption></figure>
+        <figure class="w6"><div class="fr"><img src="img/pump-print.jpg" alt="Assembled printed pump"></div><figcaption>Printed and assembled</figcaption></figure>
+        <figure class="w12"><div class="fr wide fit"><img src="img/pump-drawing.jpg" alt="Assembly drawing with bill of materials"></div><figcaption>Assembly drawing and BOM</figcaption></figure>
+      </div>
+    </div>
+    <nav class="next"><a href="#led-sign">&larr; LED sign</a><a href="#seawater">Next: Seawater study</a></nav>
+  </div>
+</div>
+
+<!-- ========== SEAWATER ========== -->
+<div class="view" id="v-seawater" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>Seawater carbonate after rain</h1>
+      <p class="meta">MiraCosta College research, supported by NSF CAICE</p>
+      <p class="intro-p">Surfers say to stay out of the water after it rains. With Leiv Ragnar Berg, I measured how rainfall changes the alkalinity and carbonate in seawater.</p>
+    </header>
+    <div class="p-body">
+      <div class="p-sec">
+        <p>We sampled at Del Mar, Torrey Pines and Chula Vista within 24 hours of a big rain and again two weeks later, titrated each sample with HCl using pH to find the endpoint, and calculated total alkalinity and carbonate. Carbonate dipped within 24 hours of the rain, and alkalinity was higher after more than 300 hours. We'd need more titrations to call it a trend, and the next step we proposed was sampling CO<sub>2</sub> in the air and in rainwater directly.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w12"><div class="fr fit" style="aspect-ratio:auto;border:1px solid var(--rule)"><img src="img/sea-poster.jpg" alt="Research poster: Looking at Carbonate Concentrations in Seawater Before and After Rain"></div><figcaption>Our poster. <a href="https://drive.google.com/file/d/1k5Yf_0iT6Z414y313WKPJxU0g7IkpFsJ/view" target="_blank" rel="noopener">Full-size version</a></figcaption></figure>
+      </div>
+    </div>
+    <nav class="next"><a href="#turbine-pump">&larr; Pump-as-turbine</a><a href="#work">All projects</a></nav>
+  </div>
+</div>
+
+<!-- ========== RESUME ========== -->
+<div class="view" id="v-resume" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#">&larr; Home</a>
+      <h1>Resume</h1>
+      <p class="meta">Updated Nov. 2026. Click to enlarge. Email me for a PDF.</p>
+    </header>
+    <div class="p-body">
+      <div class="gallery" style="max-width:860px">
+        <figure class="w12"><div class="fr fit" style="aspect-ratio:auto;border:1px solid var(--rule)"><img src="img/resume.png" alt="Resume of Isaac Hernandez: UC Berkeley Mechanical Engineering, Berkeley Formula SAE suspension engineer, with experience, projects and skills"></div></figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Email is the easiest way to reach me. I'm looking for summer 2027 internships and open to co-ops in automotive and motorsport, especially testing and chassis work.</p>
+    <div class="email"><code id="email">isaac02@berkeley.edu</code><button class="copyb" id="copy" type="button">Copy</button></div>
+    <p class="small muted" style="margin-top:14px"><a href="https://linkedin.com/in/isaac-r-hernandez" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://drive.google.com/drive/folders/1g43zivyatyCkUU5Pkqu0tEK8033J8p4h" target="_blank" rel="noopener">Project files on Google Drive</a></p>
+  </div>
+</footer>
+
+<div id="lb" hidden><img alt=""></div>
+
+<script>
+(function(){
+  var projects=['strain-gauge','vectus','restrictor','naira','intake','led-sign','backup-camera','turbine-pump','seawater','resume'];
+  var views=document.querySelectorAll('.view');
+  function route(){
+    var h=(location.hash||'').slice(1);
+    var isP=projects.indexOf(h)>-1;
+    views.forEach(function(v){v.hidden=v.id!==(isP?'v-'+h:'v-home')});
+    if(isP){window.scrollTo(0,0);}
+    else if(h){var t=document.getElementById(h);if(t)requestAnimationFrame(function(){t.scrollIntoView()});}
+    else{window.scrollTo(0,0);}
+  }
+  window.addEventListener('hashchange',route);route();
+  document.querySelector('[data-home]').addEventListener('click',function(e){e.preventDefault();if(location.hash){location.hash='';}else{window.scrollTo(0,0)}route();});
+  var b=document.getElementById('copy'),e=document.getElementById('email');
+  b.addEventListener('click',function(){
+    function sel(){try{var r=document.createRange();r.selectNodeContents(e);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}catch(_){}}
+    try{navigator.clipboard.writeText(e.textContent.trim()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)},sel)}catch(_){sel()}
+  });
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.querySelectorAll('.gallery .fr img, .modes .fr img').forEach(function(im){
+    im.parentNode.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.hidden=false;});
+  });
+  lb.addEventListener('click',function(){lb.hidden=true});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')lb.hidden=true});
+})();
+</script>
+
+</body>
+</html>
