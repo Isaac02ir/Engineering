@@ -32,8 +32,8 @@ h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance;font-weight:700}
 /* Top bar */
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding-block:20px 0}
 .name{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
-header.site nav{display:flex;gap:18px;font-size:15px}
-header.site nav a{color:var(--muted);text-decoration:none}
+header.site nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+header.site nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
 header.site nav a:hover{color:var(--ink);text-decoration:underline}
 
 /* Intro */
@@ -47,7 +47,16 @@ header.site nav a:hover{color:var(--ink);text-decoration:underline}
 figcaption{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.45}
 @media (max-width:760px){.intro{grid-template-columns:1fr;gap:24px;padding-top:32px}}
 
+.intro .role{font-size:19px;margin:0 0 10px;max-width:46ch}
+.intro .tagline{font-size:17px;color:var(--muted);margin:0 0 18px;max-width:52ch}
+.facts-line{font-size:15px;line-height:1.9;color:var(--muted)}
+.facts-line code{font:500 15px var(--f-mono);color:var(--ink);user-select:all}
+section.short p{max-width:64ch;margin:0 0 12px}
+ul.now{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;max-width:64ch}
+ul.now li{padding-left:14px;border-left:2px solid var(--rule)}
 section.block{padding-block:56px 0}
+section.short{padding-block:40px 0}
+section.short>h2{margin-bottom:12px}
 section.block>h2{font-size:26px;margin-bottom:6px}
 section.block>.note-top{margin:0 0 26px;color:var(--muted);font-size:15px;max-width:64ch}
 
@@ -205,6 +214,7 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
     <a class="name" href="#" data-home>Isaac Hernandez</a>
     <nav aria-label="Main">
       <a href="#work">Projects</a>
+      <a href="#now">Right now</a>
       <a href="#experience">Experience</a>
       <a href="#resume">Resume</a>
       <a href="#contact">Contact</a>
@@ -218,15 +228,46 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
     <section class="intro">
       <div>
         <h1>Isaac Hernandez</h1>
-        <p>I'm a mechanical engineering student at UC Berkeley, graduating in December 2027, and I work on suspension for Berkeley Formula Racing, our internal combustion Formula SAE team.</p>
-        <p>This year most of my time has gone into one question: are the loads we design the suspension for the same loads the car actually sees? I'm putting strain gauges on the suspension members to find out.</p>
-        <p>I'm looking for a summer 2027 internship in vehicle testing, chassis, or mechanical design.</p>
-        <p class="contact-line"><a href="#contact">isaac02@berkeley.edu</a> &middot; <a href="https://linkedin.com/in/isaac-r-hernandez" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="#resume">Resume</a> &middot; <a href="https://drive.google.com/drive/folders/1g43zivyatyCkUU5Pkqu0tEK8033J8p4h" target="_blank" rel="noopener">Project files</a></p>
+        <p class="role">Mechanical engineering student at UC Berkeley. Suspension engineer on Berkeley Formula Racing.</p>
+        <p class="tagline">I like finding out whether a part actually does what the calcs say it will.</p>
+        <p class="facts-line">Berkeley, CA &middot; B.S. Mechanical Engineering, Dec. 2027<br>
+          <code id="email-top">isaac02@berkeley.edu</code> <button class="copyb" id="copy-top" type="button">Copy</button>
+          &middot; <a href="https://linkedin.com/in/isaac-r-hernandez" target="_blank" rel="noopener">LinkedIn</a>
+          &middot; <a href="#resume">Resume</a></p>
       </div>
       <figure>
         <img src="img/fsae-car.jpg" alt="Berkeley Formula Racing car on track">
         <figcaption>Berkeley Formula Racing's car.</figcaption>
       </figure>
+    </section>
+
+    <section class="block short" id="intro">
+      <h2>The short version</h2>
+      <p>I work on suspension for Berkeley Formula Racing, our internal combustion Formula SAE team. Most of this year has gone into one question: are the loads we design the suspension for the same loads the car actually sees? I'm putting strain gauges on the suspension members to find out.</p>
+      <p>Before Berkeley I kept a 3D print farm running in San Diego and finished two associate degrees at MiraCosta College. I like building something, measuring it, and finding out where the numbers on paper were wrong.</p>
+    </section>
+
+    <section class="block short" id="now">
+      <h2>Right now</h2>
+      <p class="muted small">Updated December 2026</p>
+      <ul class="now">
+        <li><b>Strain gauges on the car.</b> Static loads read correctly. Next is data while driving.</li>
+        <li><b>Project Vectus is done.</b> Our ME100 active aero system ran live on a sim rig at the demo.</li>
+        <li><b>Looking for a summer 2027 internship</b> in vehicle testing, chassis, or mechanical design.</li>
+      </ul>
+    </section>
+
+    <section class="block short" id="interests">
+      <h2>Outside of engineering</h2>
+      <div class="about">
+        <img src="img/me-sunset.jpg" alt="Isaac Hernandez standing on the tarmac at sunset">
+        <ul class="now">
+          <li><b>Cars.</b> Especially sporty cars with a manual. My 2000 4Runner was my first project car.</li>
+          <li><b>Sim racing.</b> Mostly Assetto Corsa, which is how Vectus ended up on a sim rig.</li>
+          <li><b>3D printing.</b> I bought my first printer right out of high school and haven't stopped.</li>
+          <li><b>Sneakers.</b></li>
+        </ul>
+      </div>
     </section>
 
     <section class="block" id="work">
@@ -291,18 +332,6 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
         <li><a href="#turbine-pump"><img src="img/pump-print.jpg" alt="Printed black pump housing"></a><div><a class="t" href="#turbine-pump">Pump-as-turbine</a><span>Three printed parts with a full drawing package.</span></div></li>
         <li><a href="#seawater"><img src="img/sea-poster.jpg" alt="Research poster on seawater carbonate before and after rain" style="object-position:top"></a><div><a class="t" href="#seawater">Seawater carbonate after rain</a><span>Field sampling and titrations at three San Diego beaches.</span></div></li>
       </ul>
-    </section>
-
-    <section class="block" id="about">
-      <h2>About</h2>
-      <div class="about" style="margin-top:16px">
-        <img src="img/me-sunset.jpg" alt="Isaac Hernandez standing on the tarmac at sunset">
-        <div>
-          <p>I got into engineering through cars. Right out of high school I bought a 3D printer and used it to make an intake for my 4Runner, and I've been designing and breaking parts ever since.</p>
-          <p>That led to a job keeping a 3D print farm running in San Diego, two associate degrees at MiraCosta College, and then a transfer to Berkeley, where I joined the Formula SAE team.</p>
-          <p>The work I like most is testing: building something, measuring it, and finding out where the numbers on paper were wrong.</p>
-        </div>
-      </div>
     </section>
 
     <section class="block" id="experience">
@@ -818,6 +847,8 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
     function sel(){try{var r=document.createRange();r.selectNodeContents(e);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}catch(_){}}
     try{navigator.clipboard.writeText(e.textContent.trim()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)},sel)}catch(_){sel()}
   });
+  var b2=document.getElementById('copy-top'),e2=document.getElementById('email-top');
+  if(b2)b2.addEventListener('click',function(){try{navigator.clipboard.writeText(e2.textContent.trim()).then(function(){b2.textContent='Copied';setTimeout(function(){b2.textContent='Copy'},1800)},function(){})}catch(_){}});
   var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
   document.querySelectorAll('.gallery .fr img, .modes .fr img').forEach(function(im){
     im.parentNode.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.hidden=false;});
