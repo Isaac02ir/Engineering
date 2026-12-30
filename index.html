@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Isaac Hernandez</title>
+<title>Isaac Hernandez | Mechanical Engineering Portfolio</title>
 <meta name="description" content="Isaac Hernandez, UC Berkeley mechanical engineering student and Berkeley Formula Racing suspension engineer. Strain gauge load validation, active aero, intake CFD and other projects.">
+<meta property="og:title" content="Isaac Hernandez | Mechanical Engineering Portfolio">
+<meta property="og:description" content="UC Berkeley mechanical engineering student and Berkeley Formula Racing suspension engineer.">
+<meta property="og:image" content="https://isaac02ir.github.io/Engineering/img/me-portrait.jpg">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -124,8 +128,8 @@ footer#contact p{margin:0 0 10px;max-width:62ch}
 .back:hover{color:var(--ink);text-decoration:underline}
 .p-head h1{font-size:clamp(30px,4.6vw,40px);max-width:24ch;margin:22px 0 6px;letter-spacing:-.01em}
 .p-head .meta{font-size:15px;margin-bottom:16px}
-.p-head p.intro-p{font-size:18.5px;max-width:64ch;margin:0}
-dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:22px 0 0;font-size:15.5px;max-width:720px}
+.p-head p.intro-p{font-size:18.5px;max-width:64ch;margin:22px 0 0}
+dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:16px 0 0;font-size:15.5px;max-width:720px}
 dl.facts dt{color:var(--muted)}
 dl.facts dd{margin:0}
 .p-body{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:36px 0}
@@ -296,22 +300,22 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
       </article>
 
       <article class="row">
-        <a href="#vectus"><img src="img/vx-demo.jpg" alt="Sim rig running Assetto Corsa next to the model rear wing and pit telemetry laptop" style="object-position:60% 50%"></a>
-        <div>
-          <h3><a href="#vectus">Project Vectus: automatic rear wing</a></h3>
-          <p class="meta">ME100 class project &middot; team of 3 &middot; Fall 2026</p>
-          <p>A low-cost take on active aero for an FSAE car. An ESP32 reads steering, throttle and brake on a sim rig and moves a model rear wing between three angles. I worked on the software and firmware, including the wireless link to a pit ESP32 and the live dashboard.</p>
-          <a class="go" href="#vectus">Read the write-up</a>
-        </div>
-      </article>
-
-      <article class="row">
         <a href="#restrictor"><img src="img/cfd-best.jpg" alt="CFD pressure and velocity contours through the restrictor" style="object-fit:contain;background:#fff;border:1px solid var(--rule)"></a>
         <div>
           <h3><a href="#restrictor">Intake air restrictor CFD</a></h3>
           <p class="meta">Berkeley Formula Racing &middot; Sept. 2025</p>
           <p>Six CFD runs on the converging angle of the 19 mm restrictor. Pressure drop went from 8,498 Pa on the first design to 2,440 Pa on the one I picked, about 71% less. The trend wasn't smooth (20&deg; beat 15&deg;), which is why I ran a sweep instead of taking an angle straight from the papers.</p>
           <a class="go" href="#restrictor">Read the write-up</a>
+        </div>
+      </article>
+
+      <article class="row">
+        <a href="#vectus"><img src="img/vx-demo.jpg" alt="Sim rig running Assetto Corsa next to the model rear wing and pit telemetry laptop" style="object-position:60% 50%"></a>
+        <div>
+          <h3><a href="#vectus">Project Vectus: automatic rear wing</a></h3>
+          <p class="meta">ME100 class project &middot; team of 3 &middot; Fall 2026</p>
+          <p>A low-cost take on active aero for an FSAE car. An ESP32 reads steering, throttle and brake on a sim rig and moves a model rear wing between three angles. I worked on the software and firmware, including the wireless link to a pit ESP32 and the live dashboard.</p>
+          <a class="go" href="#vectus">Read the write-up</a>
         </div>
       </article>
 
@@ -356,6 +360,7 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
               <li>Leading suspension load validation: strain gauges on structural members to check our FEA models against measured loads.</li>
               <li>Redesigned the steering rack mount in SolidWorks and ANSYS. The pillow blocks came out 10% lighter with a minimum factor of safety of 1.4.</li>
               <li>Printed carbon fiber nylon welding jigs held to &plusmn;0.2 mm.</li>
+              <li>Machine aluminum and steel suspension components on manual lathes and mills, and fabricate carbon fiber layups.</li>
             </ul>
           </div>
         </div>
@@ -410,12 +415,13 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
       <a class="back" href="#work">&larr; All projects</a>
       <h1>Suspension strain gauge load validation</h1>
       <p class="meta">Berkeley Formula Racing &middot; for B27 and later cars &middot; Summer 2026 to now &middot; in progress</p>
-      <p class="intro-p">Last season our car broke two tie rod tabs. Every suspension member is sized from hand calcs and FEA, and those leave out things like tire model error, brake bias and chassis flex. This project puts strain gauges on the suspension so we can see what each member actually carries and compare it to what we designed for. The goal is to have it fully running on B27 and keep using it on every car after.</p>
       <dl class="facts">
-        <dt>My part</dt><dd>Electrical integration, calibration, test planning, and the standalone data logger</dd>
+        <dt>Result so far</dt><dd>Four members calibrated on the Instron, and a standalone logger that reads static loads correctly</dd>
+        <dt>My part</dt><dd>Test planning, Instron calibration, sensor integration, and the standalone data logger</dd>
         <dt>Limits</dt><dd>About three weeks for the first round, under $400, four amplifiers, axial loads only</dd>
-        <dt>Tools</dt><dd>Instron, IZZE SGAMP V2 amps, ESP32-S3, Python</dd>
+        <dt>Tools</dt><dd>Instron, WinGeo load cases, IZZE SGAMP V2 amps, ESP32-S3, Python</dd>
       </dl>
+      <p class="intro-p">Last season our car broke two tie rod tabs. Every suspension member is sized from hand calcs and FEA, and those leave out things like tire model error, brake bias and chassis flex. This project puts strain gauges on the suspension so we can see what each member actually carries and compare it to what we designed for. The goal is to have it fully running on B27 and keep using it on every car after.</p>
     </header>
     <div class="p-body">
       <div class="gallery">
@@ -547,7 +553,7 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
         <p>The first set of gauges was bench-calibrated, and the logger read static loads correctly with the car parked. Now I'm putting a new set on the suspension, using cheaper gauges to stay within our budget, and writing documentation for the setup. After that comes data while driving, the noise and drift checks, and comparing measured loads to the table above.</p>
       </div>
     </div>
-    <nav class="next"><a href="#work">&larr; All projects</a><a href="#vectus">Next: Project Vectus</a></nav>
+    <nav class="next"><a href="#work">&larr; All projects</a><a href="#restrictor">Next: Intake restrictor</a></nav>
   </div>
 </div>
 
@@ -558,12 +564,13 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
       <a class="back" href="#work">&larr; All projects</a>
       <h1>Project Vectus: automatic rear wing</h1>
       <p class="meta">ME100, UC Berkeley &middot; team of 3 &middot; Fall 2026</p>
-      <p class="intro-p">Our FSAE car's rear wing helps in corners but costs speed on every straight. F1 teams deal with that by changing the wing angle mid-lap. For ME100 we built a low-cost version that reads what the driver is doing and moves the wing by itself, and demoed it on a sim rig running Assetto Corsa.</p>
       <dl class="facts">
+        <dt>Result</dt><dd>Working system, demoed live: the wing switched modes from driver inputs while the pit dashboard updated</dd>
         <dt>My part</dt><dd>Software and firmware</dd>
         <dt>Controller</dt><dd>ESP32-S3 TFT Feather</dd>
         <dt>Telemetry</dt><dd>ESP-NOW to a second ESP32 in the pits</dd>
       </dl>
+      <p class="intro-p">Our FSAE car's rear wing helps in corners but costs speed on every straight. F1 teams deal with that by changing the wing angle mid-lap. For ME100 we built a low-cost version that reads what the driver is doing and moves the wing by itself, and demoed it on a sim rig running Assetto Corsa.</p>
     </header>
     <div class="p-body">
       <div class="p-sec">
@@ -610,7 +617,7 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
         <figure class="w12"><div class="fr wide"><img src="img/vx-demo.jpg" alt="Driver at the sim rig with the model wing and pit laptop on the desk"></div><figcaption>The rig at the demo</figcaption></figure>
       </div>
     </div>
-    <nav class="next"><a href="#strain-gauge">&larr; Strain gauge validation</a><a href="#restrictor">Next: Intake restrictor</a></nav>
+    <nav class="next"><a href="#restrictor">&larr; Intake restrictor</a><a href="#naira">Next: NAIRA</a></nav>
   </div>
 </div>
 
@@ -621,13 +628,13 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
       <a class="back" href="#work">&larr; All projects</a>
       <h1>Intake air restrictor CFD</h1>
       <p class="meta">Berkeley Formula Racing &middot; Sept. 2025</p>
-      <p class="intro-p">FSAE rules make all of the engine's air pass through a 19 mm hole. The shape on either side of that hole decides how much pressure you lose getting through it. I modeled a converging-diverging restrictor and swept the converging angle in CFD.</p>
       <dl class="facts">
         <dt>Result</dt><dd>8,498 Pa down to 2,440 Pa simulated pressure drop, about 71% less</dd>
         <dt>Picked</dt><dd>11&deg; converging, 6&deg; diverging</dd>
         <dt>Limits</dt><dd>19 mm max throat, 10 in long, 2.5 in wide</dd>
         <dt>Tools</dt><dd>SolidWorks, SolidWorks Flow Simulation</dd>
       </dl>
+      <p class="intro-p">FSAE rules make all of the engine's air pass through a 19 mm hole. The shape on either side of that hole decides how much pressure you lose getting through it. I modeled a converging-diverging restrictor and swept the converging angle in CFD.</p>
     </header>
     <div class="p-body">
       <div class="p-sec">
@@ -657,7 +664,7 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
         <figure class="w6"><div class="fr wide fit"><img src="img/cfd-best.jpg" alt="CFD contours for the selected 11 degree design"></div><figcaption>11&deg; / 6&deg;: 2,439.54 Pa</figcaption></figure>
       </div>
     </div>
-    <nav class="next"><a href="#vectus">&larr; Project Vectus</a><a href="#naira">Next: NAIRA</a></nav>
+    <nav class="next"><a href="#strain-gauge">&larr; Strain gauge validation</a><a href="#vectus">Next: Project Vectus</a></nav>
   </div>
 </div>
 
@@ -667,7 +674,12 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
     <header class="p-head">
       <a class="back" href="#work">&larr; All projects</a>
       <h1>NAIRA driver-assist box</h1>
-      <p class="meta">Team of 5 &middot; July to Aug. 2025 &middot; Best Prototype and Best Presentation, 20+ teams</p>
+      <p class="meta">Summer design program &middot; July to Aug. 2025</p>
+      <dl class="facts">
+        <dt>Result</dt><dd>Best Prototype and Best Presentation out of 20+ teams</dd>
+        <dt>Team</dt><dd>5 people</dd>
+        <dt>Tools</dt><dd>CAD, 3D printing, Arduino, ultrasonic sensor, IMU</dd>
+      </dl>
       <p class="intro-p">Adaptive cruise control only reacts to the car directly ahead and shuts off at low speed. NAIRA is a box you can add to any car that tells the driver when to ease off or speed up to keep traffic moving. It never takes control. We had older drivers with reduced speed perception in mind.</p>
     </header>
     <div class="p-body">
@@ -681,7 +693,7 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
         <p>We worked through a SPRINT design process over the program and presented to a panel at the end.</p>
       </div>
     </div>
-    <nav class="next"><a href="#restrictor">&larr; Intake restrictor</a><a href="#intake">Next: 4Runner intake</a></nav>
+    <nav class="next"><a href="#vectus">&larr; Project Vectus</a><a href="#intake">Next: 4Runner intake</a></nav>
   </div>
 </div>
 
@@ -692,6 +704,11 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
       <a class="back" href="#work">&larr; All projects</a>
       <h1>Printed intake for my 4Runner</h1>
       <p class="meta">Personal project &middot; Dec. 2022</p>
+      <dl class="facts">
+        <dt>Result</dt><dd>Ran in the engine bay for over a year with no problems</dd>
+        <dt>My part</dt><dd>All of it: scan, CAD, simulation, printing and install</dd>
+        <dt>Tools</dt><dd>3D scanner, SolidWorks and SolidWorks simulation, polycarbonate printing</dd>
+      </dl>
       <p class="intro-p">Right out of high school, with a new 3D printer, I swapped the factory airbox on my 2000 Toyota 4Runner (3.4 L V6) for a cone filter, using parts I designed and printed myself.</p>
     </header>
     <div class="p-body">
@@ -817,7 +834,7 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
     <header class="p-head">
       <a class="back" href="#">&larr; Home</a>
       <h1>Resume</h1>
-      <p class="meta">Updated Nov. 2026. Click to enlarge. Email me for a PDF.</p>
+      <p class="meta">Updated Dec. 2026. Click to enlarge, or <a href="files/Isaac_Hernandez_Resume.pdf" target="_blank" rel="noopener">download the PDF</a>.</p>
     </header>
     <div class="p-body">
       <div class="gallery" style="max-width:860px">
