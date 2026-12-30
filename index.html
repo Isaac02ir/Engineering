@@ -54,6 +54,12 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.45}
 section.short p{max-width:64ch;margin:0 0 12px}
 ul.now{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;max-width:64ch}
 ul.now li{padding-left:14px;border-left:2px solid var(--rule)}
+.intro{align-items:center}
+.intro figure.portrait{justify-self:end;width:100%;max-width:380px}
+.intro figure.portrait img{aspect-ratio:4/5;object-position:50% 30%}
+figure.team{margin:22px 0 0}
+figure.team img{width:100%;border-radius:4px}
+@media (max-width:760px){.intro figure.portrait{justify-self:start;max-width:320px}}
 section.block{padding-block:56px 0}
 section.short{padding-block:40px 0}
 section.short>h2{margin-bottom:12px}
@@ -235,9 +241,8 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
           &middot; <a href="https://linkedin.com/in/isaac-r-hernandez" target="_blank" rel="noopener">LinkedIn</a>
           &middot; <a href="#resume">Resume</a></p>
       </div>
-      <figure>
-        <img src="img/fsae-car.jpg" alt="Berkeley Formula Racing car on track">
-        <figcaption>Berkeley Formula Racing's car.</figcaption>
+      <figure class="portrait">
+        <img src="img/me-portrait.jpg" alt="Isaac Hernandez in a Berkeley Formula Racing suspension jacket">
       </figure>
     </section>
 
@@ -245,6 +250,10 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
       <h2>The short version</h2>
       <p>I work on suspension for Berkeley Formula Racing, our internal combustion Formula SAE team. Most of this year has gone into one question: are the loads we design the suspension for the same loads the car actually sees? I'm putting strain gauges on the suspension members to find out.</p>
       <p>Before Berkeley I kept a 3D print farm running in San Diego and finished two associate degrees at MiraCosta College.</p>
+      <figure class="team">
+        <img src="img/team-118.jpg" alt="Isaac standing with the Berkeley Formula Racing suspension team behind car 118">
+        <figcaption>With the suspension team and car 118. I'm standing on the left.</figcaption>
+      </figure>
     </section>
 
     <section class="block short" id="now">
