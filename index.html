@@ -64,6 +64,10 @@ ul.now li{padding-left:14px;border-left:2px solid var(--rule)}
 figure.team{margin:22px 0 0}
 figure.team img{width:100%;border-radius:4px}
 @media (max-width:760px){.intro figure.portrait{justify-self:start;max-width:320px}}
+.need{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;border:2px dashed #C9CDD3;border-radius:4px;background:#F7F8F9;color:var(--muted);font-size:14px;line-height:1.4;aspect-ratio:4/3}
+.need b{display:block;color:var(--ink);font-size:13px;letter-spacing:.04em;margin-bottom:4px}
+.gallery .need{aspect-ratio:4/3}
+.gallery .need.wide{aspect-ratio:16/9}
 section.block{padding-block:56px 0}
 section.short{padding-block:40px 0}
 section.short>h2{margin-bottom:12px}
@@ -299,6 +303,17 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
         </div>
       </article>
 
+      <!-- PLACEHOLDER: suspension design card -->
+      <article class="row">
+        <a href="#suspension-design" style="text-decoration:none"><div class="need"><span><b>PHOTO NEEDED</b>Steering rack mount on the car, or its CAD</span></div></a>
+        <div>
+          <h3><a href="#suspension-design">Suspension design and manufacturing</a></h3>
+          <p class="meta">Berkeley Formula Racing &middot; Oct. 2025 to now</p>
+          <p>I redesigned the steering rack mount in SolidWorks and checked it in ANSYS. The pillow blocks came out 10% lighter with a minimum factor of safety of 1.4. I also printed carbon fiber nylon welding jigs held to &plusmn;0.2 mm, and I machine aluminum and steel suspension parts on manual lathes and mills.</p>
+          <a class="go" href="#suspension-design">Read the write-up</a>
+        </div>
+      </article>
+
       <article class="row">
         <a href="#restrictor"><img src="img/cfd-best.jpg" alt="CFD pressure and velocity contours through the restrictor" style="object-fit:contain;background:#fff;border:1px solid var(--rule)"></a>
         <div>
@@ -463,7 +478,8 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
       </div>
       <div class="gallery">
         <figure class="w6 half-m"><div class="fr tall"><img src="img/sg-instron-aarm.jpg" alt="Instrumented A-arm tube clamped in an Instron"></div><figcaption>A-arm tube on the Instron</figcaption></figure>
-        <figure class="w6 half-m"><div class="fr tall"><img src="img/sg-instron-tube.jpg" alt="Single gauged tube in Instron grips"></div><figcaption>Single member in the grips</figcaption></figure>
+        <figure class="w6 half-m"><div class="fr tall"><img src="img/sg-instron-tube.jpg" alt="Single gauged tube in Instron grips"></div><figcaption>Single member in the grips</figcaption></figure><!-- PLACEHOLDER -->
+        <figure class="w12"><div class="need wide"><span><b>PLOT NEEDED</b>One calibration curve from Python: Instron force vs. bridge voltage with the fit line</span></div></figure>
       </div>
 
       <div class="p-sec">
@@ -553,7 +569,53 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
         <p>The first set of gauges was bench-calibrated, and the logger read static loads correctly with the car parked. Now I'm putting a new set on the suspension, using cheaper gauges to stay within our budget, and writing documentation for the setup. After that comes data while driving, the noise and drift checks, and comparing measured loads to the table above.</p>
       </div>
     </div>
-    <nav class="next"><a href="#work">&larr; All projects</a><a href="#restrictor">Next: Intake restrictor</a></nav>
+    <nav class="next"><a href="#work">&larr; All projects</a><a href="#suspension-design">Next: Suspension design</a></nav>
+  </div>
+</div>
+
+<!-- ========== SUSPENSION DESIGN (PLACEHOLDER PHOTOS) ========== -->
+<div class="view" id="v-suspension-design" hidden>
+  <div class="wrap">
+    <header class="p-head">
+      <a class="back" href="#work">&larr; All projects</a>
+      <h1>Suspension design and manufacturing</h1>
+      <p class="meta">Berkeley Formula Racing &middot; Oct. 2025 to now</p>
+      <dl class="facts">
+        <dt>Result</dt><dd>Steering rack pillow blocks 10% lighter at a 1.4 minimum factor of safety; welding jigs held to &plusmn;0.2 mm</dd>
+        <dt>My part</dt><dd>Design, FEA, jig design and printing, machining</dd>
+        <dt>Tools</dt><dd>SolidWorks, ANSYS Mechanical, manual lathe and mill, CF nylon 3D printing, carbon fiber layup</dd>
+      </dl>
+    </header>
+    <div class="p-body">
+      <div class="p-sec">
+        <h2>Steering rack mount</h2>
+        <p>Redesigned the steering rack mount in SolidWorks and checked it in ANSYS FEA, cutting pillow block weight 10% while keeping a minimum factor of safety of 1.4.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w6"><div class="need"><span><b>PHOTO NEEDED</b>CAD of the steering rack mount and pillow blocks</span></div></figure>
+        <figure class="w6"><div class="need"><span><b>PHOTO NEEDED</b>ANSYS stress or factor of safety plot</span></div></figure>
+        <figure class="w6"><div class="need"><span><b>PHOTO NEEDED</b>Old design next to the new one, or before/after weights</span></div></figure>
+        <figure class="w6"><div class="need"><span><b>PHOTO NEEDED</b>Finished mount installed on the car</span></div></figure>
+      </div>
+      <div class="p-sec">
+        <h2>Welding jigs</h2>
+        <p>Designed and printed carbon fiber reinforced nylon welding jigs held to &plusmn;0.2 mm.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w6"><div class="need"><span><b>PHOTO NEEDED</b>CAD of a welding jig</span></div></figure>
+        <figure class="w6"><div class="need"><span><b>PHOTO NEEDED</b>Jig holding parts before or during welding</span></div></figure>
+      </div>
+      <div class="p-sec">
+        <h2>Machining and layups</h2>
+        <p>Machine aluminum and steel suspension components on manual lathes and mills, and fabricate carbon fiber layups.</p>
+      </div>
+      <div class="gallery">
+        <figure><div class="need"><span><b>PHOTO NEEDED</b>You at the lathe or mill</span></div></figure>
+        <figure><div class="need"><span><b>PHOTO NEEDED</b>Finished machined suspension parts</span></div></figure>
+        <figure><div class="need"><span><b>PHOTO NEEDED</b>A carbon fiber layup you made</span></div></figure>
+      </div>
+    </div>
+    <nav class="next"><a href="#strain-gauge">&larr; Strain gauge validation</a><a href="#restrictor">Next: Intake restrictor</a></nav>
   </div>
 </div>
 
@@ -661,10 +723,12 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
       </div>
       <div class="gallery">
         <figure class="w6"><div class="fr wide fit"><img src="img/cfd-initial.jpg" alt="CFD pressure contours for the 25 degree design"></div><figcaption>First design, 25&deg;: 8,497.57 Pa</figcaption></figure>
-        <figure class="w6"><div class="fr wide fit"><img src="img/cfd-best.jpg" alt="CFD contours for the selected 11 degree design"></div><figcaption>11&deg; / 6&deg;: 2,439.54 Pa</figcaption></figure>
+        <figure class="w6"><div class="fr wide fit"><img src="img/cfd-best.jpg" alt="CFD contours for the selected 11 degree design"></div><figcaption>11&deg; / 6&deg;: 2,439.54 Pa</figcaption></figure><!-- PLACEHOLDER -->
+        <figure class="w6"><div class="need"><span><b>PHOTO NEEDED</b>SolidWorks model of the restrictor</span></div></figure>
+        <figure class="w6"><div class="need"><span><b>PHOTO NEEDED</b>Printed mold or finished part, if one exists</span></div></figure>
       </div>
     </div>
-    <nav class="next"><a href="#strain-gauge">&larr; Strain gauge validation</a><a href="#vectus">Next: Project Vectus</a></nav>
+    <nav class="next"><a href="#suspension-design">&larr; Suspension design</a><a href="#vectus">Next: Project Vectus</a></nav>
   </div>
 </div>
 
@@ -685,7 +749,8 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
     <div class="p-body">
       <div class="gallery">
         <figure class="w6"><div class="fr" style="background:#000"><img src="img/naira-cad.jpg" alt="CAD render of the assembled test vehicle" style="object-fit:contain"></div><figcaption>Test vehicle CAD</figcaption></figure>
-        <figure class="w6"><div class="fr" style="background:#000"><img src="img/naira-exploded.jpg" alt="Exploded view of the test vehicle with Arduino, sensor and motor" style="object-fit:contain"></div><figcaption>Exploded view: chassis, drive motor, Arduino, ultrasonic sensor</figcaption></figure>
+        <figure class="w6"><div class="fr" style="background:#000"><img src="img/naira-exploded.jpg" alt="Exploded view of the test vehicle with Arduino, sensor and motor" style="object-fit:contain"></div><figcaption>Exploded view: chassis, drive motor, Arduino, ultrasonic sensor</figcaption></figure><!-- PLACEHOLDER -->
+        <figure class="w12"><div class="need wide"><span><b>PHOTO NEEDED</b>The two real test vehicles you built, or the team with them at the final presentation</span></div></figure>
       </div>
       <div class="p-sec">
         <h2>What we built</h2>
@@ -857,7 +922,7 @@ p.note{font-size:14px;color:var(--muted);margin-top:8px}
 
 <script>
 (function(){
-  var projects=['strain-gauge','vectus','restrictor','naira','intake','led-sign','backup-camera','turbine-pump','seawater','resume'];
+  var projects=['strain-gauge','suspension-design','vectus','restrictor','naira','intake','led-sign','backup-camera','turbine-pump','seawater','resume'];
   var views=document.querySelectorAll('.view');
   function route(){
     var h=(location.hash||'').slice(1);
